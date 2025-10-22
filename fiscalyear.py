@@ -301,7 +301,7 @@ class FiscalYear(object):
         """:returns: The third quarter of the fiscal year
         :rtype: FiscalQuarter
         """
-        return FiscalQuarter(self._fiscal_year, 3)
+        return FiscalQuarter(self, 3)
 
     @property
     def q4(self):
