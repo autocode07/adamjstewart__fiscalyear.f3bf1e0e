@@ -348,11 +348,8 @@ class FiscalYear(object):
                 type(self).__name__, type(other).__name__))
 
     def __ge__(self, other):
-        if isinstance(other, FiscalYear):
-            return self._fiscal_year >= other._fiscal_year
-        else:
-            raise TypeError("can't compare '%s' to '%s'" % (
-                type(self).__name__, type(other).__name__))
+        """TODO: Implement this function"""
+        pass
 
 
 class FiscalQuarter(object):
