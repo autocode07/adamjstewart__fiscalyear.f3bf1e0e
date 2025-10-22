@@ -125,10 +125,6 @@ def _check_month(month):
 
     if 1 <= month <= 12:
         return month
-    else:
-        raise ValueError('month must be in %d..%d' % (1, 12), month)
-
-
 def _check_day(month, day):
     """Check if day is a valid day of month.
 
@@ -142,10 +138,10 @@ def _check_day(month, day):
     month = _check_month(month)
     day = _check_int(day)
 
-    # Find the last day of the month
-    # Use a non-leap year
-    max_day = calendar.monthrange(2001, month)[1]
-
+    if 1 <= day <= max_day:
+        return day
+    else:
+        raise ValueError('day must be in %d..%d' % (1, max_day), day)
     if 1 <= day <= max_day:
         return day
     else:
