@@ -595,14 +595,14 @@ class _FiscalBase:
         """:returns: The previous fiscal year
         :rtype: FiscalYear
         """
-        return FiscalYear(self.fiscal_year - 1)
-
-    @property
-    def next_fiscal_year(self):
-        """:returns: The next fiscal year
-        :rtype: FiscalYear
+    def quarter(self):
+        for quarter in range(1, 5):
+            q = FiscalQuarter(self.fiscal_year, quarter)
+            if self in q:
+                return quarter
+        """:returns: The quarter of the fiscal year
+        :rtype: int
         """
-        return FiscalYear(self.fiscal_year + 1)
 
     @property
     def quarter(self):
