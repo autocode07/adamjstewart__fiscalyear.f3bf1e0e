@@ -560,35 +560,11 @@ class FiscalQuarter(object):
         else:
             raise TypeError("can't compare '%s' to '%s'" % (
                 type(self).__name__, type(other).__name__))
-
-    def __ge__(self, other):
-        if isinstance(other, FiscalQuarter):
-            return ((self._fiscal_year,  self._quarter) >=
-                    (other._fiscal_year, other._quarter))
-        else:
-            raise TypeError("can't compare '%s' to '%s'" % (
-                type(self).__name__, type(other).__name__))
-
-
 class _FiscalBase:
     """The base class for FiscalDate and FiscalDateTime that
     provides the following common attributes in addition to
     those provided by datetime.date and datetime.datetime:
     """
-
-    @property
-    def fiscal_year(self):
-        """:returns: The fiscal year
-        :rtype: int
-        """
-
-        # The fiscal year can be at most 1 year away from the calendar year
-        if self in FiscalYear(self.year):
-            return self.year
-        elif self in FiscalYear(self.year + 1):
-            return self.year + 1
-        elif self in FiscalYear(self.year - 1):
-            return self.year - 1
 
     @property
     def prev_fiscal_year(self):
@@ -621,6 +597,16 @@ class _FiscalBase:
         """
         quarter = FiscalQuarter(self.fiscal_year, self.quarter)
 
+        return quarter.prev_quarter
+
+    @property
+    def next_quarter(self):
+        """:returns: The next quarter
+        :rtype: FiscalQuarter
+        """
+        quarter = FiscalQuarter(self.fiscal_year, self.quarter)
+
+        return quarter.next_quarter
         return quarter.prev_quarter
 
     @property
