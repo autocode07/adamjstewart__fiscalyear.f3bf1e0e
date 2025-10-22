@@ -482,27 +482,28 @@ class FiscalQuarter(object):
         """:returns: The start of the fiscal quarter
         :rtype: FiscalDateTime
         """
-
-        # Find the first month of the fiscal quarter
-        month = START_MONTH
-        month += (self._quarter - 1) * MONTHS_PER_QUARTER
-        month %= 12
-        if month == 0:
-            month = 12
-
-        # Find the calendar year of the start of the fiscal quarter
-        if START_YEAR == 'previous':
-            year = self._fiscal_year - 1
-        elif START_YEAR == 'same':
-            year = self._fiscal_year
+        # Calculate the month offset for this quarter (0, 3, 6, or 9)
+        month_offset = (self._quarter - 1) * MONTHS_PER_QUARTER
+    
+        # Calculate the actual calendar month
+        calendar_month = START_MONTH + month_offset
+    
+        # Handle month wraparound and determine calendar year
+        if calendar_month > 12:
+            calendar_month -= 12
+            # If we wrapped around, we're in the next calendar year
+            if START_YEAR == 'previous':
+                calendar_year = self._fiscal_year
+            else:  # START_YEAR == 'same'
+                calendar_year = self._fiscal_year + 1
         else:
-            raise ValueError("START_YEAR must be either 'previous' or 'same'",
-                             START_YEAR)
-
-        if month < START_MONTH:
-            year += 1
-
-        return FiscalDateTime(year, month, START_DAY, 0, 0, 0)
+            # No wraparound
+            if START_YEAR == 'previous':
+                calendar_year = self._fiscal_year - 1
+            else:  # START_YEAR == 'same'
+                calendar_year = self._fiscal_year
+    
+        return FiscalDateTime(calendar_year, calendar_month, START_DAY)
 
     @property
     def end(self):
