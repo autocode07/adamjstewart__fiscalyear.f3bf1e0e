@@ -280,7 +280,15 @@ class FiscalYear(object):
         """:returns: End of the fiscal year
         :rtype: FiscalDateTime
         """
-        return self.q4.end
+        # Find the start of the next fiscal year
+        next_start = self.next_fiscal_year.start
+    
+        # Subtract 1 second
+        end = next_start - datetime.timedelta(seconds=1)
+    
+        return FiscalDateTime(end.year, end.month, end.day,
+                              end.hour, end.minute, end.second,
+                              end.microsecond, end.tzinfo)
 
     @property
     def q1(self):
